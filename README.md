@@ -6,17 +6,15 @@ Screen Auto Scaling 是一个用于**可视化大屏**的自动缩放插件。�
 
 **[在线预览](https://jasw555.github.io/screen-auto-scaling/)** · [原生 JavaScript](#原生-javascript) · [React](#react) · [Vue 3](#vue-3) · [API](#api) · [本地开发](#本地开发)
 
-[![等比适配效果，左侧显示容器和画布尺寸，右侧可调节缩放模式与宽高](docs/preview.png)](https://jasw555.github.io/screen-auto-scaling/)
+[![等比适配效果，左侧显示容器和画布尺寸，右侧可调节缩放模式与宽高](https://raw.githubusercontent.com/jasw555/screen-auto-scaling/main/docs/preview.png)](https://jasw555.github.io/screen-auto-scaling/)
 
 ## 安装
 
-从源码试用时，在仓库根目录执行 `pnpm install --frozen-lockfile` 和 `pnpm pack:local`。再到使用插件的项目中安装 `release/` 下的压缩包。假设两个项目在同一父目录下，可以运行以下命令。
-
 ```sh
-pnpm add ../screen-auto-scaling/release/jasw-screen-auto-scaling-0.1.0.tgz
+pnpm add @jasw/screen-auto-scaling
 ```
 
-发布到 npm 后可直接运行 `pnpm add @jasw/screen-auto-scaling`。无需构建工具的页面也可以只复制 `pnpm build` 生成的 `dist/index.js`。
+也可以使用 `npm install @jasw/screen-auto-scaling`。包内包含 ES 模块和 TypeScript 类型声明，无运行时依赖。
 
 ## 布局
 
@@ -48,7 +46,7 @@ pnpm add ../screen-auto-scaling/release/jasw-screen-auto-scaling-0.1.0.tgz
 
 ## 原生 JavaScript
 
-将 `dist/index.js` 放到 HTML 同级目录，通过本地 HTTP 服务打开页面。使用打包工具时，将导入路径换成 `@jasw/screen-auto-scaling` 即可。
+将 `node_modules/@jasw/screen-auto-scaling/dist/index.js` 复制到 HTML 同级目录，通过本地 HTTP 服务打开页面。使用打包工具时，将导入路径换成 `@jasw/screen-auto-scaling` 即可。
 
 ```html
 <link rel="stylesheet" href="./screen.css" />
@@ -75,7 +73,7 @@ pnpm add ../screen-auto-scaling/release/jasw-screen-auto-scaling-0.1.0.tgz
 </script>
 ```
 
-如果画布会从页面移除，移除前调用 `scale.destroy()` 并解绑页面自己的事件。可参考[原生示例](examples/vanilla.js)。
+如果画布会从页面移除，移除前调用 `scale.destroy()` 并解绑页面自己的事件。可参考[原生示例](https://github.com/jasw555/screen-auto-scaling/blob/main/examples/vanilla.js)。
 
 ## React
 
@@ -127,7 +125,7 @@ export function Screen({ enabled, children }: ScreenProps): JSX.Element {
 
 切换 `enabled` 时，第一个 `useLayoutEffect` 调用 `update()` 复用当前实例。[React 会在依赖变化时先执行上一次的清理函数](https://react.dev/reference/react/useLayoutEffect#parameters)，所以示例用第二个 `useLayoutEffect` 单独注册卸载时的清理函数，避免每次切换都重建实例。
 
-需要同时更新设计尺寸、模式或回调时，参见[支持完整配置的 React 组件](examples/react/Screen.tsx)。
+需要同时更新设计尺寸、模式或回调时，参见[支持完整配置的 React 组件](https://github.com/jasw555/screen-auto-scaling/blob/main/examples/react/Screen.tsx)。
 
 ## Vue 3
 
@@ -170,7 +168,7 @@ onBeforeUnmount((): void => scale?.destroy());
 </template>
 ```
 
-[完整的 Vue 组件](examples/vue/Screen.vue)接受一个响应式 `settings` 对象，切换画布尺寸时无需重建实例。
+[完整的 Vue 组件](https://github.com/jasw555/screen-auto-scaling/blob/main/examples/vue/Screen.vue)接受一个响应式 `settings` 对象，切换画布尺寸时无需重建实例。
 
 ## API
 
@@ -213,7 +211,7 @@ const metrics = scale.getMetrics();
 | `scaleX`、`scaleY`                  | 实际缩放倍率，关闭时均为 1               |
 | `offsetX`、`offsetY`                | 相对容器内容区左上角的偏移，关闭时均为 0 |
 
-[类型定义](src/types.ts)中列出了可导入的参数、实例和返回值类型。
+[类型定义](https://github.com/jasw555/screen-auto-scaling/blob/main/src/types.ts)中列出了可导入的参数、实例和返回值类型。
 
 ## 常见问题
 
@@ -243,5 +241,7 @@ pnpm dev
 | `pnpm build`      | `dist/index.js` 和类型声明             |
 | `pnpm build:demo` | `demo-dist/`，可放在静态站点的子目录下 |
 | `pnpm pack:local` | `release/` 中的本地安装包              |
+
+要在其他项目中试用本地修改，先运行 `pnpm pack:local`，再到目标项目中执行 `pnpm add <压缩包路径>`，路径指向 `release/` 下生成的 `.tgz` 文件。
 
 每次推送到 `main` 分支后，[GitHub Actions](https://github.com/jasw555/screen-auto-scaling/actions/workflows/pages.yml) 会运行 `pnpm build:demo`，将 `demo-dist/` 发布到 [GitHub Pages](https://jasw555.github.io/screen-auto-scaling/)。无需手动提交构建产物。
