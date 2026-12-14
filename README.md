@@ -1,12 +1,12 @@
 # @jasw/screen-auto-scaling
 
-把一张 1920 × 1080 的大屏放进 1280 × 800 的区域，默认会等比显示为 1280 × 720，上下各留 40px。把侧栏收起来，画布随可用空间重新缩放，内部布局仍按 1920 × 1080 计算。
+Screen Auto Scaling 是一个用于**可视化大屏**的自动缩放插件。你可以按设计稿的固定尺寸排布图表和文字，同一套布局既能全屏展示，也能嵌入后台页面或弹窗。
 
-插件只依赖浏览器 DOM。可以给整页、局部预览区和独立弹窗分别创建实例。
+插件监听外层容器的尺寸变化，只缩放指定的画布。默认等比缩放并居中，也支持拉伸铺满。插件不依赖特定框架，可用于原生 JavaScript、React、Vue 3 等项目。
 
-[原生 JavaScript](#原生-javascript) · [React](#react) · [Vue 3](#vue-3) · [API](#api) · [本地开发](#本地开发)
+**[在线预览](https://jasw555.github.io/screen-auto-scaling/)** · [原生 JavaScript](#原生-javascript) · [React](#react) · [Vue 3](#vue-3) · [API](#api) · [本地开发](#本地开发)
 
-![等比适配效果，左侧显示容器和画布尺寸，右侧可调节缩放模式与宽高](docs/preview.png)
+[![等比适配效果，左侧显示容器和画布尺寸，右侧可调节缩放模式与宽高](docs/preview.png)](https://jasw555.github.io/screen-auto-scaling/)
 
 ## 安装
 
@@ -125,6 +125,8 @@ export function Screen({ enabled, children }: ScreenProps): JSX.Element {
 }
 ```
 
+切换 `enabled` 时，第一个 `useLayoutEffect` 调用 `update()` 复用当前实例。[React 会在依赖变化时先执行上一次的清理函数](https://react.dev/reference/react/useLayoutEffect#parameters)，所以示例用第二个 `useLayoutEffect` 单独注册卸载时的清理函数，避免每次切换都重建实例。
+
 需要同时更新设计尺寸、模式或回调时，参见[支持完整配置的 React 组件](examples/react/Screen.tsx)。
 
 ## Vue 3
@@ -183,6 +185,8 @@ onBeforeUnmount((): void => scale?.destroy());
 | `mode`                        | `'contain'` | `contain` 保持比例，完整显示。使用 `stretch` 可以铺满容器，圆形可能变成椭圆 |
 | `align`                       | `'center'`  | 等比缩放时可选 `center` 或 `top-left`                                       |
 | `onChange`                    | 无          | 首次测量成功及结果变化时同步调用，参数为只读的 `AutoScaleMetrics`           |
+
+例如，把 1920 × 1080 的画布放进 1280 × 800 的容器。默认的 `contain` 会将画布等比缩放到 1280 × 720，上下各留 40px。改用 `stretch` 后，画布会铺满 1280 × 800 的区域。
 
 ### 更新与销毁
 
