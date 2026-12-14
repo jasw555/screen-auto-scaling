@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Screen Auto Scaling · 画布缩放</title>
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <h1>
+          <img src="./mark.svg" width="32" height="32" alt="" />
+          Screen Auto Scaling
+        </h1>
+        <nav aria-label="接入框架">
+          <button type="button" data-engine="vanilla" aria-pressed="true">
+            <b class="js" aria-hidden="true">JS</b>
+            原生 JS
+          </button>
+          <button type="button" data-engine="react" aria-pressed="false">
+            <svg viewBox="-12 -12 24 24" class="react" aria-hidden="true">
+              <circle r="2" fill="currentColor" stroke="none" />
+              <ellipse rx="11" ry="4.3" />
+              <ellipse rx="11" ry="4.3" transform="rotate(60)" />
+              <ellipse rx="11" ry="4.3" transform="rotate(120)" />
+            </svg>
+            React
+          </button>
+          <button type="button" data-engine="vue" aria-pressed="false">
+            <svg viewBox="0 0 24 24" stroke="none" aria-hidden="true">
+              <path fill="#35b486" d="M0 2h5l7 12 7-12h5L12 23z" />
+              <path fill="#33485e" d="M5 2h4l3 5 3-5h4l-7 12z" />
+            </svg>
+            Vue
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="preview panel" aria-label="实时预览">
+        <div class="heading">
+          <h2>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="14" rx="2" />
+              <path d="M8 21h8m-4-3v3" />
+            </svg>
+            实时预览
+          </h2>
+          <button type="button" id="expand" title="全屏预览" aria-label="全屏预览">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" />
+            </svg>
+          </button>
+        </div>
+        <div class="stage">
+          <div id="preview" role="region" aria-label="缩放画布"></div>
+        </div>
+        <dl>
+          <div>
+            <dt>容器尺寸（px）</dt>
+            <dd id="container-size"></dd>
+          </div>
+          <div>
+            <dt>显示尺寸（px）</dt>
+            <dd id="rendered-size"></dd>
+          </div>
+          <div>
+            <dt>缩放比例（横向 / 纵向）</dt>
+            <dd id="scale"></dd>
+          </div>
+        </dl>
+      </section>
+      <form class="panel" id="controls">
+        <div class="heading">
+          <h2>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 7h4m4 0h10M3 17h10m4 0h4" />
+              <circle cx="9" cy="7" r="2.5" />
+              <circle cx="15" cy="17" r="2.5" />
+            </svg>
+            缩放设置
+          </h2>
+          <button type="button" id="reset-settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M4 9a8.5 8.5 0 1 1 0 7" /></svg>
+            重置
+          </button>
+        </div>
+        <div class="group">
+          <label class="row toggle">
+            自动缩放
+            <input id="enabled" type="checkbox" role="switch" checked />
+          </label>
+          <fieldset id="mode">
+            <legend>缩放模式</legend>
+            <div class="choices">
+              <label>
+                <input type="radio" name="mode" value="contain" checked />
+                等比适配
+              </label>
+              <label>
+                <input type="radio" name="mode" value="stretch" />
+                拉伸铺满
+              </label>
+            </div>
+          </fieldset>
+          <fieldset id="align">
+            <legend>对齐方式</legend>
+            <div class="choices">
+              <label>
+                <input type="radio" name="align" value="center" checked />
+                居中
+              </label>
+              <label>
+                <input type="radio" name="align" value="top-left" />
+                左上角
+              </label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="group">
+          <h3>
+            设计尺寸
+            <small>px</small>
+          </h3>
+          <div class="dimensions">
+            <label>
+              W
+              <input
+                type="number"
+                id="width"
+                aria-label="设计宽度"
+                value="1920"
+                min="1"
+                max="32768"
+                step="any"
+                required
+              />
+            </label>
+            ×
+            <label>
+              H
+              <input
+                type="number"
+                id="height"
+                aria-label="设计高度"
+                value="1080"
+                min="1"
+                max="32768"
+                step="any"
+                required
+              />
+            </label>
+          </div>
+          <div class="presets">
+            <button type="button" data-size="1920,1080">16:9</button>
+            <button type="button" data-size="5120,1440">32:9</button>
+            <button type="button" data-size="5280,2160">22:9</button>
+          </div>
+        </div>
+        <div class="group">
+          <h3>外部容器</h3>
+          <label class="row" for="box-width">
+            宽度
+            <output id="box-width-value"></output>
+          </label>
+          <input type="range" id="box-width" min="25" max="100" value="100" aria-label="容器宽度" />
+          <label class="row" for="box-height">
+            高度
+            <output id="box-height-value"></output>
+          </label>
+          <input type="range" id="box-height" min="25" max="100" value="100" aria-label="容器高度" />
+        </div>
+      </form>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

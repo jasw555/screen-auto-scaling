@@ -1,0 +1,65 @@
+{
+  "name": "@jasw/screen-auto-scaling",
+  "version": "0.1.0",
+  "description": "根据容器尺寸自动缩放固定宽高的 HTML 画布，支持等比适配和拉伸铺满。",
+  "keywords": [
+    "screen",
+    "scale",
+    "resize-observer",
+    "vue",
+    "react"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jasw555/screen-auto-scaling.git"
+  },
+  "homepage": "https://github.com/jasw555/screen-auto-scaling#readme",
+  "bugs": {
+    "url": "https://github.com/jasw555/screen-auto-scaling/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/index.js",
+    "dist/index.d.ts",
+    "dist/createAutoScale.d.ts",
+    "dist/types.d.ts"
+  ],
+  "packageManager": "pnpm@11.18.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --mode library && tsc -p tsconfig.build.json",
+    "build:demo": "vite build",
+    "typecheck": "vue-tsc --noEmit",
+    "format:check": "prettier --check .",
+    "test:unit": "node --test tests/unit/*.test.mjs",
+    "test:browser": "playwright test",
+    "test": "pnpm build && pnpm test:unit && pnpm test:browser",
+    "check": "pnpm format:check && pnpm typecheck && pnpm test && pnpm build:demo",
+    "prepack": "pnpm build",
+    "pack:local": "pnpm pack --pack-destination release"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0",
+    "@types/node": "20.19.43",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-vue": "^6.0.8",
+    "prettier": "3.10.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "6.0.3",
+    "vite": "8.4.1",
+    "vue": "^3.5.0",
+    "vue-tsc": "^3.3.10"
+  }
+}

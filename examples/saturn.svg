@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <radialGradient id="sky" cx="73%" cy="46%" r="72%">
+      <stop stop-color="#843e64"/><stop offset=".46" stop-color="#2c295c"/><stop offset="1" stop-color="#101430"/>
+    </radialGradient>
+    <linearGradient id="bands" x2="0" y2="1">
+      <stop stop-color="#ffeec6"/><stop offset=".16" stop-color="#ffac72"/><stop offset=".34" stop-color="#ff7650"/>
+      <stop offset=".46" stop-color="#fcad69"/><stop offset=".58" stop-color="#fc643d"/><stop offset=".8" stop-color="#b93a58"/>
+      <stop offset="1" stop-color="#392150"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".25" cy=".18" r=".78">
+      <stop stop-color="#ffedab" stop-opacity=".52"/><stop offset=".5" stop-color="#ff794d" stop-opacity="0"/>
+      <stop offset=".85" stop-color="#320f3d" stop-opacity=".46"/><stop offset="1" stop-color="#110f31" stop-opacity=".94"/>
+    </radialGradient>
+    <radialGradient id="moon" cx=".22" cy=".25" r=".79">
+      <stop stop-color="#f2d6ff"/><stop offset=".38" stop-color="#b3a1e8"/><stop offset=".83" stop-color="#4b438e"/><stop offset="1" stop-color="#28204f"/>
+    </radialGradient>
+    <linearGradient id="ring">
+      <stop stop-color="#ffd297"/><stop offset=".22" stop-color="#ffe9b8"/><stop offset=".52" stop-color="#f4b594"/>
+      <stop offset=".75" stop-color="#98628c"/><stop offset="1" stop-color="#f99274"/>
+    </linearGradient>
+    <pattern id="stars" width="443" height="287" patternUnits="userSpaceOnUse">
+      <path stroke="#fff" stroke-width="3" stroke-linecap="round" d="M51 106h.1m82 110h.1m120 -143h.1m113 93h.1M402 11h.1M15 245h.1"/>
+      <path stroke="#beb6ff" stroke-width="2" stroke-linecap="round" d="M97 35h1m42 78h1m-40 40h1m76 72h1m143 36h1m62-131h1m30-114h1M310 19h1M230 150h1M290 192h1M40 42h1M23 130h1M420 254h1"/>
+    </pattern>
+    <clipPath id="disc"><circle r="322"/></clipPath>
+    <clipPath id="front"><rect x="-690" y="0" width="1380" height="240"/></clipPath>
+    <g id="rings" fill="none" stroke="url(#ring)">
+      <ellipse rx="451" ry="104" stroke-width="13" opacity=".5"/>
+      <ellipse rx="493" ry="118" stroke-width="26" opacity=".8"/>
+      <ellipse rx="534" ry="136" stroke-width="9"/>
+      <ellipse rx="559" ry="148" stroke-width="8" opacity=".7"/>
+      <ellipse rx="584" ry="160" stroke-width="3"/>
+      <ellipse rx="610" ry="172" stroke-width="1.5"/>
+    </g>
+    <path id="spark" fill="#fff6e7" d="M0 -18Q1 -1 17 0Q1 1 0 18Q-1 1 -17 0Q-1 -1 0 -18"/>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#sky)"/>
+  <rect width="100%" height="100%" fill="url(#stars)" opacity=".64"/>
+  <path d="M270 1160Q1360 803 1698 -90M617 1160Q1740 1010 2098 16" fill="none" stroke="#bbb2ff" stroke-width="2" opacity=".21"/>
+  <use href="#spark" x="176" y="160"/><use href="#spark" x="896" y="250"/><use href="#spark" x="1735" y="887"/>
+  <use href="#spark" x="690" y="868"/><use href="#spark" x="1810" y="122"/>
+  <circle cx="1001" cy="169" r="53" fill="url(#moon)"/>
+  <circle cx="1831" cy="704" r="20" fill="url(#moon)"/>
+  <g transform="translate(1365 523) rotate(-23)">
+    <use href="#rings"/>
+    <circle r="322" fill="url(#bands)"/>
+    <g clip-path="url(#disc)" fill="none">
+      <path d="M-330 -287Q0 -132 330 -287M-360 -92Q0 77 360 -92M-355 95Q0 238 355 95" stroke="#9e2b45" opacity=".27" stroke-width="51"/>
+      <path d="M-352 -167Q0 6 352 -167M-330 -72Q0 73 330 -72M-340 39Q0 178 340 39" stroke="#ffd38c" opacity=".68" stroke-width="19"/>
+      <path d="M-329 -190Q0 -22 329 -190M-339 -54Q0 103 339 -54M-354 62Q0 202 354 62M-322 161Q0 262 322 161" stroke="#fff8bd" opacity=".57" stroke-width="5"/>
+    </g>
+    <circle r="322" fill="url(#light)"/>
+    <use href="#rings" clip-path="url(#front)"/>
+  </g>
+  <circle cx="980" cy="912" r="29" fill="url(#moon)"/>
+</svg>
