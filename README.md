@@ -243,3 +243,5 @@ pnpm dev
 | `pnpm build`      | `dist/index.js` 和类型声明             |
 | `pnpm build:demo` | `demo-dist/`，可放在静态站点的子目录下 |
 | `pnpm pack:local` | `release/` 中的本地安装包              |
+
+每次推送到 `main` 分支后，[GitHub Actions](https://github.com/jasw555/screen-auto-scaling/actions/workflows/pages.yml) 会运行 `pnpm build:demo`，将 `demo-dist/` 发布到 [GitHub Pages](https://jasw555.github.io/screen-auto-scaling/)。无需手动提交构建产物。
