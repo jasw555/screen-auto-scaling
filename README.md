@@ -1,5 +1,7 @@
 # @jasw/screen-auto-scaling
 
+**简体中文** · [English](https://github.com/jasw555/screen-auto-scaling/blob/main/README.en.md)
+
 Screen Auto Scaling 是一个用于**可视化大屏**的自动缩放插件。你可以按设计稿的固定尺寸排布图表和文字，同一套布局既能全屏展示，也能嵌入后台页面或弹窗。
 
 插件监听外层容器的尺寸变化，只缩放指定的画布。默认等比缩放并居中，也支持拉伸铺满。插件不依赖特定框架，可用于原生 JavaScript、React、Vue 3 等项目。
@@ -240,8 +242,3 @@ pnpm dev
 | ----------------- | -------------------------------------- |
 | `pnpm build`      | `dist/index.js` 和类型声明             |
 | `pnpm build:demo` | `demo-dist/`，可放在静态站点的子目录下 |
-| `pnpm pack:local` | `release/` 中的本地安装包              |
-
-要在其他项目中试用本地修改，先运行 `pnpm pack:local`，再到目标项目中执行 `pnpm add <压缩包路径>`，路径指向 `release/` 下生成的 `.tgz` 文件。
-
-每次推送到 `main` 分支后，[GitHub Actions](https://github.com/jasw555/screen-auto-scaling/actions/workflows/pages.yml) 会运行 `pnpm build:demo`，将 `demo-dist/` 发布到 [GitHub Pages](https://jasw555.github.io/screen-auto-scaling/)。无需手动提交构建产物。
